@@ -134,7 +134,9 @@ http.createServer(async (req, res) => {
     return send(res, 404, { error: "Not found." });
   }
   if (req.method === "GET" && (u.pathname === "/" || u.pathname === "/index.html")) {
-    return fs.readFile(path.join(__dirname, "public", "index.html"), (e, d) => { if (e) return send(res, 500, { error: "Missing page." }); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(d); });
+    const spots = [path.join(__dirname, "public", "index.html"), path.join(__dirname, "index.html")], file = spots.find(f => fs.existsSync(f));
+    if (!file) return send(res, 500, { error: "index.html not found. Put it in a folder named public next to server.js (or beside server.js)." });
+    return fs.readFile(file, (e, d) => { if (e) return send(res, 500, { error: "Couldn’t read index.html." }); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(d); });
   }
   send(res, 404, { error: "Not found." });
 }).listen(PORT, () => console.log("Hues and Cues running on port " + PORT));
