@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hues &amp; Cues</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hues &amp; Cues">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#000;--card:#0f0f12;--card2:#17171c;--tx:#f5f5f7;--mut:#8d8d99;--bd:#25252c;--ac:#ff3d7f;--ac2:#7c5cff;color-scheme:dark;
+--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Sora","Inter",system-ui,sans-serif}
+html{background:#000}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+#app{max-width:1280px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#app>.card{max-width:560px;margin-left:auto;margin-right:auto}
+.grad{background:linear-gradient(90deg,#ee2a2a,#f5a623,#f5e83a,#3cb44b,#1aaadc,#7048e8,#d6336c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-family:var(--fh);font-weight:800;letter-spacing:-1px;line-height:1.05;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;margin:14px 0}
+button,input,select{font:inherit;border-radius:12px;border:1px solid #2c2c34;padding:12px 18px;background:#0a0a0d;color:var(--tx);outline:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(255,61,127,.22)}
+button{cursor:pointer;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:600;letter-spacing:.2px;transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.1)}button:active:not(:disabled){transform:scale(.98)}
+button.alt{background:transparent;color:var(--tx);border:1px solid #34343c}
+button.alt:hover:not(:disabled){background:var(--card2);filter:none}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut);font-size:14px}.err{color:#ff6b6b;min-height:22px;margin-top:10px;font-size:14px}
+.status{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);font-weight:600}
+.big{font-family:var(--fh);font-size:32px;font-weight:700;letter-spacing:-.5px;line-height:1.2;margin-top:4px}
+.hero{text-align:center;padding:36px 0 4px}.hero .logo{font-size:clamp(46px,10vw,84px)}
+.hero .mut{font-size:17px;margin-top:10px}
+.strip{display:grid;grid-template-columns:repeat(30,1fr);max-width:560px;margin:26px auto}
+.strip i{height:16px}
+.banner{position:relative;overflow:hidden}
+.banner:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#ee2a2a,#f5a623,#f5e83a,#3cb44b,#1aaadc,#7048e8,#d6336c)}
+.codebox{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:10px 0}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:48px;font-weight:700;letter-spacing:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--bd);border-radius:999px;padding:8px 16px;margin:4px 8px 4px 0;font-weight:500}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.75);flex:none;vertical-align:middle;margin-right:14px}
+.chip .dot,.srow .dot{margin-right:0}
+.sw{width:88px;height:62px;border-radius:6px;border:2px solid transparent;padding:0;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 0 4px #000}
+.sw.on{border-color:#fff;transform:scale(1.05)}
+.wrap{overflow-x:auto;margin:16px 0;background:#000}
+#board{--lw:26px;--cs:28px;display:grid;grid-template-columns:var(--lw) repeat(30,var(--cs));grid-template-rows:24px repeat(16,var(--cs));gap:1px;background:#000;width:max-content;margin:0 auto;font-size:11px}
+.lb{background:#000;color:var(--mut);display:flex;align-items:center;justify-content:center;font-weight:600;font-family:var(--fh)}
+.cell{position:relative;cursor:pointer}
+.cell.f1{box-shadow:inset 0 0 0 2px #fff;z-index:1}.cell.f2{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cell.tg{outline:3px solid #fff;z-index:3}.cell.me{outline:3px dashed #fff;z-index:3}
+.pc{position:absolute;inset:12%;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #000,0 2px 6px rgba(0,0,0,.6);z-index:4}
+.pc.two{inset:28%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.two .card{margin:0}
+.sb{margin-top:6px}
+.srow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.srow:last-child{border-bottom:0}
+.rank{width:18px;color:var(--mut);font-family:var(--fh);font-weight:600}
+.sname{flex:1;min-width:0;font-family:var(--fh);font-weight:600;font-size:17px;letter-spacing:.2px}
+.spts{font-family:var(--fh);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums}
+.tag{font-family:var(--f);font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--mut);border:1px solid #34343c;border-radius:6px;padding:2px 7px;margin-left:10px;vertical-align:middle}
+.tag.cue{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.bar{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ac),var(--ac2));margin-top:8px;min-width:3px}
+table{border-collapse:collapse;width:100%;margin-top:8px}td{padding:12px 4px;border-bottom:1px solid var(--bd)}td:last-child{text-align:right;font-family:var(--fh);font-weight:700;font-size:20px}
+details summary{cursor:pointer;font-family:var(--fh);font-weight:700}details p{color:var(--mut)}details li{margin:4px 0;color:#d0d0d8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;z-index:50;pointer-events:none}
+.foot{text-align:center;margin:30px 0 8px}
+@media (max-width:860px){.two{grid-template-columns:1fr}.code{font-size:38px;letter-spacing:7px}}
+button.small{padding:7px 13px;font-size:13px;border-radius:10px}
+.tool{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;min-height:36px}
+.cell.pend{outline:3px dashed #fff;z-index:5}
+.pc.ghost{opacity:.7}
+.conn{display:none;background:#2a1515;color:#ffb4b4;border:1px solid #5a2b2b;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tag.host{color:var(--mut)}
+.coords{color:var(--mut);font-size:13px;margin-top:2px}
+</style></head><body><div id="app"></div>
+<script>
+const ROWS="ABCDEFGHIJKLMNOP",NR=16,NC=30,PAL=["#e6194b","#3cb44b","#ffe119","#4363d8","#f58231","#911eb4","#42d4f4","#f032e6","#ffffff","#111111"];
+// the real board colours: 30 columns x 16 rows, 6 hex digits each
+const BOARD="6529106c2912752015821f17941e1d9d1b1eb11f23c62124e31d29ec1b26ed1d21ed1d28ed1b2ced1b39eb1b46ea1655e61665e51176d81081d3138bc92893b92e8fb23395a53595a038969339958c3e98833e987a3e99764199884b2095451e9a401fb04024b93726c82b27d72828e41f24ef2225ec282aef2933ec253bed1f40ec204eee1b5eed176dee0f7de80d8edb2a93cd3893be3e97b33e98a93d989f3e98963f978e3d968340997c3e97743d98663c97a66325ad5b27be5826c14f26cb4827d8402be53925ed2f24ee372cef3d3eed414bf13b54f03b5ff1316bf0317aed2d87e93194de439aca4a9bb94c9ab54a9ca447999c45999444988c4497834099783e98743c98673b975b3091ca8228d9832cde7527e77a23e76926e95e24f16129f05432f24f3def5751f15c68f06069ee5970ef547bf14f8aee509cde58a0cc579fbc5fa3b657a5a755a39d4da1954c9e8c4b9c8444997a41996f3f98663995593394482f8ae49c23f0991cf9911cf78c1ef58725f7772cf3763ef56e45f56f53f17767f47573f37782f3778aef7096ef68a3e570acd371abc571acbb71b0af66aa9f5fa7945ba58d55a384519d7b499e70479d633d95593495492e8e322c85feb516fab220fbac2bfca93dfba741f8a24df99857f7905cf48a63f48b73f59183f58f8df28e99f28da1f587b6e08dbbd28dbbc68cbdb882b7ad7ab79a75b19267aa885fa87b5aa77452a2644b9f5a439a4e3393392f8d2e2a79fcbf12fcc22afeb52cfbb43afcb860f9ac56faab62f9a26df7a376f7a084f59e95f69e9af49ea7f69baaf39ec2e2a5cad0a7cdcdaed4b698c7a88bc09a83bd8c76b4806fb27364ad665caa5a53a44e4c9f45409a3037932b2f87ffd01affcf29ffca31ffc741fbc74bfec059fdba61fbba6cfeb27afbb083fbae8df8b2a0f5b7aef2b7b6ebb6c8d8b7d7ceb8dbcbbdddb4a8d1a7a0c99894c98388bf777ebd6876b65d6ab15162ae475aaa3f4fa22f459d273a98fde118fbdd2bfcd935fcda44fce04cffd759ffda60fad76af5dc7ef2e195ebdf9ee8e4b5e2e0c3dce2cbd2dfd2c6dee1c0daf1c1d9f0a9c8e799bae18aa9d87ca3d86f94cc6786c2577ab94e6db74262ad3b5ca73550a428459bfaec26fbec2bfaeb35fbee45f9ef4cfbf15af8ef6ef0ef85e8ec8ddfe99fd7e8acd4e7c3d3e8cecee9d2c9e7d6bce5e3b5e2f2b2e3f4a0dcf589d6f97ec8ec73b6e667a7da5d97ce538bca4c7dbe416eb53665ae355daa3051a3f7f03cf6f041f2ee45f5ef4df2ee5bedec66e8e77ce0e785d7e482c7e08dbddd97b5dba3b4dbaeb0dab5afdcc4b0dcd6a9dedea9dde099d8e789d7ed71d2f464cbf461bbea5aabdf569dd54789c93f7ec43b71b93663af315dabf3ec24f1eb30edeb33eae93ae4e642dbe552d0e15ebeda66b1d66ca8d377a1d07f97cf8893cd978ecd9c8fcfa68cceb38ed0c08cd2c684d0ca7bced46acbdc57c9e23cc6f139baed3dabe33b9cd5428ac73979bc3970b83667b1e1e21fdddf26d6e22ad0e039c7db40bcd743b0d14b9ecd5290c95683c75c7ac46672c46f6fc37c6ec1826ec58c71c3916dc69c72c7a673c8aa6cc7b660c6bb53c5c747c2cf2fc4dc1cb9e41faae2289cd73a8dce337fc22a73b6bfda29bdd62fb5d335accf36a0cd3a92c83b80c24378c2426dbe485db54754b34c4eb25547b85949b86a50bb7458bd7b5bbc7b5bbe8660c28c61c1955cc2a051c2ab45c0b437c1c726bfcd16b9d80daee015a5dd2296d32a82c99dc5399bc43d94c33a8abf407ebb426db44362b14454a8454ea7473e9f45359e4831a4482aac4b28b04a31b55238b65e41b96546b96e47ba714fbc7853bc8448bd9145be9e39beac2dbeb629bfc51ac0d30eb4d30da9db199edf7ba74176aa3d6fa64265a2425aa5454a9f47419a433996452991421e8942198b44169148169a4718a34b1dab491fb24c2bb24c33b45437b85f3fb9663fb86f39ba7a32ba8a2bb99720baa218bcac1abcbe14bbc90fb8d30eb3e4";
+const colorAt=(r,c)=>"#"+BOARD.substr((r*NC+c)*6,6);
+const $=s=>document.querySelector(s),P=s=>s.split(",").map(Number),lab=s=>{const[r,c]=P(s);return ROWS[r]+(c+1)},okc=s=>/^\d+,\d+$/.test(s||"");
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==="on")for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f);else if(x==="style")e.style.cssText=v;else if(x==="cls")e.className=v;else if(x in e)e[x]=v;else e.setAttribute(x,v)}for(const c of k.flat())if(c!=null)e.append(c);return e};
+const ls={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
+let es,code,room,players=[],guesses={},sel=null,pending=null,zoom=0,lastKey="",cells=[],easy=false,dip=null,skipArm=false,wasMine=false,inv="";
+const me={tok:ls.get("hc_id"),id:"",name:ls.get("hc_name")};
+if(!/^[a-zA-Z0-9]{8,64}$/.test(me.tok)){me.tok=rid();ls.set("hc_id",me.tok)}
+inv=(new URLSearchParams(location.search).get("room")||"").toUpperCase();if(!/^[A-Z]{4}$/.test(inv))inv="";
+const app=$("#app");
+const order=()=>room&&room.order&&room.order.length?room.order:players.map(p=>p.id);
+const col=id=>PAL[Math.max(0,order().indexOf(id))%10],nameOf=id=>(players.find(p=>p.id===id)||{}).name||"Player";
+const cueId=()=>room&&room.order&&room.order.length?room.order[room.cueIdx%room.order.length]:null;
+const guessers=()=>{const o=room.order||[],i=room.cueIdx%(o.length||1);return[...o.slice(i+1),...o.slice(0,i)]};
+const taken=k=>Object.values(guesses).some(x=>x.c1===k||x.c2===k);
+const dotEl=id=>h("span",{cls:"dot",style:"background:"+col(id)});
+const inviteLink=c=>location.origin+location.pathname+"?room="+c;
+const canShare=()=>!!navigator.share&&matchMedia("(pointer:coarse)").matches;
+const inviteLabel=()=>canShare()?"Share invite":"Copy invite link";
+async function invite(btn){const url=inviteLink(code);
+if(canShare()){try{await navigator.share({title:"Hues & Cues",text:"Join my Hues & Cues game!",url});return}catch(e){if(e&&e.name==="AbortError")return}}
+try{await navigator.clipboard.writeText(url)}catch(e){const a=h("textarea",{value:url});document.body.append(a);a.select();try{document.execCommand("copy")}catch(e2){}a.remove()}
+btn.textContent="Copied!";setTimeout(()=>{btn.textContent=inviteLabel()},1800)}
+function flash(m){let t=$("#toast");if(!t){t=h("div",{id:"toast",cls:"toast"});document.body.append(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity=0},3000)}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;const b=$("#inst");if(b)b.style.display=""});
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!matchMedia("(display-mode: standalone)").matches;
+
+function stripEl(){const s=h("div",{cls:"strip"});for(let r=0;r<5;r++)for(let c=0;c<NC;c++)s.append(h("i",{style:"background:"+colorAt(r*3+1,c)}));return s}
+function rulesEl(open){const L=(...a)=>h("ul",{style:"margin:6px 0 12px;padding-left:20px"},a.map(x=>h("li",{},x))),T=t=>h("div",{cls:"status",style:"margin-top:14px"},t);
+return h("div",{cls:"card"},h("details",{open},h("summary",{style:"font-size:18px"},"How to play"),
+h("p",{},"Describe a colour in one or two words so the other players can find it on the board. The closer they guess, the more points everyone earns. The highest score at the end wins."),
+T("Each round"),L("The cue giver is shown four colours, chooses one and locks it in. It can’t be changed after that.","One-word cue: the cue giver gives one word. The other players then place their first piece, one at a time in clockwise order.","Two-word cue: the cue giver gives a two-word cue (or another one-word cue). The other players then place their second piece, in counter-clockwise order.","Reveal: the secret colour is shown with a 3×3 scoring frame around it, and points are handed out."),
+T("Cue rules"),L("No common colour names (orange, blue, green, yellow…). Abstract ones like chartreuse, golden or lavender are fine.","Nothing about the colour’s position on the board, or its letters and numbers.","Nothing that refers to an object in the room."),
+T("Placing pieces"),L("Tap a square, then press Place piece to confirm.","Each square holds only one piece. Once a colour has been guessed, nobody else can pick it.","Your second piece can go on any empty square. It doesn’t have to touch your first."),
+T("Scoring"),L("Guessers, for each piece: exact colour 3 points; any other square inside the 3×3 frame 2 points; a square touching the outside of the frame (diagonals too) 1 point. A guesser can earn at most 5 points a round.","Cue giver: 1 point for each piece inside the frame, at most 9 a round.","If the colour is on the edge of the board, scoring works the same with fewer squares."),
+T("Passing the second cue"),L("After the first round of guesses, a cue giver who is happy with how close everyone is may pass. Nobody places a second piece and scoring happens straight away."),
+T("Starting a new round"),L("All pieces are cleared and the next player in clockwise order becomes the cue giver."),
+T("Ending the game"),L("With 4–6 players, everyone is cue giver twice. With 7 or more, everyone is cue giver once. The rules don’t cover 3 players, so we use twice.","Highest total wins. If tied, the player who was cue giver most recently wins."),
+T("Easy mode (younger players)"),L("The host can turn on easy mode: the cue giver may choose any square on the board instead of one of four colours."),
+T("Online notes"),L("Turn order is randomised when the game starts. Big dot = first guess, small dot = second guess.","If someone leaves mid-game, the host can skip them. Use + and − above the board to zoom."))) }
+
+// ---------- home ----------
+function home(msg){if(es){es.close();es=null}code=null;room=null;players=[];guesses={};lastKey="";sel=pending=null;document.title="Hues & Cues";const last=ls.get("hc_room");
+app.replaceChildren(
+h("div",{cls:"hero"},h("h1",{cls:"logo grad"},"Hues & Cues"),h("div",{cls:"mut"},"The colour-guessing party game. Play online with friends, 3–10 players.")),stripEl(),
+h("div",{cls:"card"},h("div",{cls:"status"},"Your name"),h("div",{style:"margin:8px 0 16px"},h("input",{id:"nm",value:me.name,maxLength:16,placeholder:"e.g. Sam",style:"width:100%;box-sizing:border-box"})),
+h("div",{cls:"row"},h("button",{on:{click:create}},"Create a room"),last?h("button",{cls:"alt",on:{click:()=>join(last)}},"Rejoin "+last):null),
+h("div",{cls:"status",style:"margin:24px 0 8px"},"Or join a friend’s room"),
+h("div",{cls:"row"},h("input",{id:"cd",maxLength:4,placeholder:"CODE",style:"width:130px;text-transform:uppercase;letter-spacing:5px;font-weight:700;text-align:center",on:{keydown:e=>{if(e.key==="Enter")join()}}}),h("button",{on:{click:()=>join()}},"Join")),
+h("div",{id:"msg",cls:"err"},msg||"")),
+rulesEl(true),
+h("div",{cls:"foot"},h("button",{id:"inst",cls:"alt",style:"display:"+(dip?"":"none"),on:{click:()=>{if(dip){dip.prompt();dip=null;$("#inst").style.display="none"}}}},"Install app"),isIOS?h("div",{cls:"mut",style:"margin-top:12px"},"To install on iPhone: tap Share, then Add to Home Screen."):null,h("div",{cls:"mut",style:"margin-top:10px"},"Fan-made online adaptation. Hues and Cues is a game by The Op.")));
+if(inv)inviteMode()}
+function inviteMode(){const card=$("#nm").closest(".card");card.replaceChildren(h("div",{cls:"status"},"You’re invited"),h("div",{cls:"big",style:"margin:4px 0 14px"},"Join room "+inv),h("div",{cls:"status"},"Your name"),
+h("div",{style:"margin:8px 0 16px"},h("input",{id:"nm",value:me.name,maxLength:16,placeholder:"e.g. Sam",style:"width:100%;box-sizing:border-box",on:{keydown:e=>{if(e.key==="Enter")join(inv)}}})),
+h("div",{cls:"row"},h("button",{on:{click:()=>join(inv)}},"Join game"),h("button",{cls:"alt",on:{click:()=>{inv="";try{history.replaceState(null,"",location.pathname)}catch(e){}home()}}},"Create my own room instead")),h("div",{id:"msg",cls:"err"}))}
+const err=m=>{const e=$("#msg");if(e)e.textContent=m};
+function getName(){const n=($("#nm")?$("#nm").value:me.name).trim();if(!n){err("Please enter your name first.");return null}me.name=n;ls.set("hc_name",n);return n}
+async function api(path,body){let r;try{r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,...body,pid:me.tok})})}catch(e){throw new Error("Can’t reach the server. Check your connection.")}
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong.");return j}
+const act=(type,x={})=>api("/api/act",{type,...x}).catch(e=>flash(e.message));
+async function create(){const n=getName();if(!n)return;try{const j=await api("/api/create",{name:n});me.id=j.id;enter(j.code)}catch(e){err(e.message)}}
+async function join(rc,auto){const n=getName();if(!n)return;const c=(rc||$("#cd").value).trim().toUpperCase();if(c.length!==4)return err("Enter the 4-letter room code.");
+if(auto)err("Rejoining room "+c+"…");
+try{const j=await api("/api/join",{name:n,code:c});me.id=j.id;enter(c)}catch(e){if(/No room|isn’t in|already started/.test(e.message))ls.set("hc_room","");err(e.message)}}
+async function leave(){if(room&&room.phase==="lobby")await act("leave");ls.set("hc_room","");home()}
+
+// ---------- game screen ----------
+function enter(c){code=c;ls.set("hc_room",c);inv="";try{history.replaceState(null,"",location.pathname)}catch(e){}
+es=new EventSource("/events?code="+c+"&pid="+me.tok);
+es.onopen=()=>{const x=$("#conn");if(x)x.style.display="none"};
+es.onerror=()=>{const x=$("#conn");if(x)x.style.display="block"};
+es.onmessage=e=>{const x=$("#conn");if(x)x.style.display="none";room=JSON.parse(e.data);if(room.you)me.id=room.you;players=room.players;guesses=room.guesses;update()};
+es.addEventListener("gone",()=>{ls.set("hc_room","");home("That room no longer exists.")});
+cells=[];const b=h("div",{id:"board"});b.append(h("div",{cls:"lb"}));for(let c2=0;c2<NC;c2++)b.append(h("div",{cls:"lb"},String(c2+1)));
+for(let r=0;r<NR;r++){b.append(h("div",{cls:"lb"},ROWS[r]));cells[r]=[];for(let c2=0;c2<NC;c2++){const e=h("div",{cls:"cell",title:ROWS[r]+(c2+1),style:"background:"+colorAt(r,c2),on:{click:()=>clickCell(r,c2)}});cells[r][c2]=e;b.append(e)}}
+const ib=h("button",{cls:"alt small",on:{click:()=>invite(ib)}},inviteLabel());
+app.replaceChildren(h("div",{cls:"row",style:"justify-content:space-between"},h("h1",{cls:"logo grad",style:"font-size:30px"},"Hues & Cues"),
+h("div",{cls:"row"},h("span",{cls:"chip"},"Room ",h("b",{style:"letter-spacing:3px"},c)),ib,h("button",{cls:"alt small",on:{click:leave}},"Leave"))),
+h("div",{id:"conn",cls:"conn"},"Connection lost. Reconnecting…"),h("div",{id:"panel"}),
+h("div",{cls:"tool"},h("span",{id:"selt",cls:"mut"}),h("div",{cls:"row",style:"gap:8px"},h("button",{cls:"alt small",title:"Zoom out",on:{click:()=>zoomBy(-4)}},"−"),h("button",{cls:"alt small",title:"Zoom in",on:{click:()=>zoomBy(4)}},"+"),h("button",{cls:"alt small",on:{click:()=>{zoom=0;fit()}}},"Fit"))),
+h("div",{cls:"wrap"},b),h("div",{cls:"two"},h("div",{id:"score",cls:"card"}),rulesEl(false)));fit()}
+function fit(){const b=$("#board");if(!b)return;const w=b.parentElement.clientWidth,auto=Math.max(22,Math.min(42,Math.floor((w-56)/30)));b.style.setProperty("--cs",(zoom||auto)+"px")}
+function zoomBy(d){const b=$("#board");if(!b)return;const cur=parseInt(b.style.getPropertyValue("--cs"))||28;zoom=Math.max(18,Math.min(56,cur+d));fit()}
+window.addEventListener("resize",fit);
+function clickCell(r,c){if(!room||!room.order)return;const k=r+","+c;
+if(room.phase==="pick"&&room.free&&cueId()===me.id){sel=k;lastKey="";update();return}
+if((room.phase==="guess1"||room.phase==="guess2")&&room.turn===me.id&&!taken(k)){pending=k;lastKey="";update()}}
+function skipClick(){if(!skipArm){skipArm=true;lastKey="";update();setTimeout(()=>{if(skipArm){skipArm=false;lastKey="";update()}},3000)}else{skipArm=false;lastKey="";act("skip")}}
+
+function update(){if(!code||!room||!cells.length)return;
+const ph=room.phase,n=(room.order||[]).length,isC=cueId()===me.id;
+if(ph!=="pick")sel=null;if(!(ph==="guess1"||ph==="guess2")||room.turn!==me.id)pending=null;
+cells.forEach(row=>row.forEach(e=>{e.className="cell";e.replaceChildren()}));
+if(n&&room.target&&ph!=="pick"){const[tr,tc]=P(room.target);
+if(ph==="reveal"||ph==="over"){for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const d=Math.max(Math.abs(r-tr),Math.abs(c-tc));if(d===0)cells[r][c].classList.add("tg");else if(d===1)cells[r][c].classList.add("f1");else if(d===2)cells[r][c].classList.add("f2")}}
+else if(isC)cells[tr][tc].classList.add("me")}
+if(ph==="pick"&&sel&&room.free&&isC){const[a,b]=P(sel);cells[a][b].classList.add("me")}
+for(const[id,g]of Object.entries(guesses))for(const k of["c1","c2"])if(okc(g[k])){const[r,c]=P(g[k]);cells[r][c].append(h("div",{cls:"pc"+(k==="c2"?" two":""),style:"background:"+col(id)}))}
+if(pending){const[r,c]=P(pending);cells[r][c].classList.add("pend");cells[r][c].append(h("div",{cls:"pc ghost",style:"background:"+col(me.id)}))}
+const s=$("#selt");if(s)s.textContent=pending?"Selected "+lab(pending):(sel&&isC?"Selected "+lab(sel):"");
+const key=JSON.stringify([ph,room.cueIdx,room.cue1,room.cue2,room.target,room.host,players,guesses,room.scores,sel,pending,room.turn,room.options,room.results,skipArm,easy]);
+if(key!==lastKey){lastKey=key;panel();scoreboard()}
+const mine=(ph==="guess1"||ph==="guess2")?room.turn===me.id:(["pick","cue1","cue2","reveal"].includes(ph)&&isC);
+document.title=mine?"● Your turn · Hues & Cues":"Hues & Cues";
+if(mine&&!wasMine&&navigator.vibrate)try{navigator.vibrate(120)}catch(e){}wasMine=mine}
+
+function scoreboard(){const sc=room.scores||{},ids=order().slice().sort((a,b)=>(sc[b]||0)-(sc[a]||0)),m=Math.max(1,...ids.map(i=>sc[i]||0)),live=!["lobby","over"].includes(room.phase);
+$("#score").replaceChildren(h("div",{cls:"status"},"Scoreboard"),h("div",{cls:"sb"},ids.map((id,i)=>h("div",{cls:"srow"},h("span",{cls:"rank"},String(i+1)),dotEl(id),
+h("div",{cls:"sname"},h("div",{},nameOf(id),id===me.id?h("span",{cls:"tag"},"You"):null,live&&id===cueId()?h("span",{cls:"tag cue"},"Cue giver"):null,live&&id===room.turn?h("span",{cls:"tag cue"},"Placing"):null),h("div",{cls:"bar",style:"width:"+Math.round(100*(sc[id]||0)/m)+"%"})),
+h("div",{cls:"spts"},String(sc[id]||0))))))}
+
+function panel(){const el=$("#panel");if(!el)return;const ph=room.phase,isC=cueId()===me.id,cn=nameOf(cueId()),host=room.host===me.id,n=(room.order||[]).length,gs=n?guessers():[];
+const pre=n&&ph!=="lobby"&&ph!=="over"?"Round "+(room.cueIdx+1)+" of "+n*room.turns+" · ":"";
+const done=k=>gs.filter(i=>guesses[i]&&guesses[i][k]).length,big=t=>h("div",{cls:"big"},t),p=(t,st)=>h("div",{cls:"mut",style:st||"margin-top:8px"},t);
+const box=(s,...k)=>{let sk=null;if(host&&ph!=="lobby"&&ph!=="over"){const g=ph==="guess1"||ph==="guess2",stuck=g?(room.turn&&room.turn!==me.id):!isC;
+if(stuck)sk=h("div",{style:"margin-top:16px"},h("button",{cls:"alt small",on:{click:skipClick}},skipArm?"Tap again to skip":(g?"Skip "+nameOf(room.turn):"Skip this round")))}
+el.replaceChildren(h("div",{cls:"card banner"},h("div",{cls:"status"},pre+s),...k,sk))};
+const placeUI=w=>{if(room.turn===me.id)return h("div",{style:"margin-top:14px"},h("div",{},pending?"Selected "+lab(pending)+". Press Place piece to confirm.":"Your turn. Tap an empty square on the board."),
+h("div",{cls:"row",style:"margin-top:12px"},h("button",{disabled:!pending,on:{click:()=>act("place",{cell:pending}).then(()=>{pending=null;lastKey="";update()})}},"Place piece"),pending?h("button",{cls:"alt",on:{click:()=>{pending=null;lastKey="";update()}}},"Clear"):null));
+const g=guesses[me.id]||{};return p((g[w]?"Placed. ":"")+(room.turn?nameOf(room.turn)+" is placing"+(w==="c1"?" (clockwise).":" (counter-clockwise)."):""),"margin-top:12px")};
+if(ph==="lobby"){const full=players.length>=10;return box("Lobby",h("div",{cls:"codebox"},h("div",{cls:"code"},code),h("div",{},h("button",{id:"cpl",on:{click:()=>invite($("#cpl"))}},inviteLabel()),p("Friends open the link and just enter their name.","margin-top:8px"))),
+h("div",{style:"margin:8px 0 12px"},players.map(x=>h("span",{cls:"chip"},dotEl(x.id),x.name,x.id===room.host?h("span",{cls:"tag host"},"Host"):null))),
+host?h("div",{},h("label",{cls:"row",style:"margin-bottom:10px;cursor:pointer"},h("input",{type:"checkbox",checked:easy,on:{change:e=>{easy=e.target.checked}}}),h("span",{},"Easy mode: cue giver may pick any colour on the board")),
+p("Each player will be cue giver "+(players.length>=7?"once":"twice")+". Turn order is randomised. "+players.length+" of 10 players joined."+(full?" Room is full.":""),"margin-bottom:12px"),
+h("button",{disabled:players.length<3,on:{click:()=>act("start",{free:easy})}},players.length<3?"Need at least 3 players":"Start game")):p("Waiting for the host to start…","margin-top:4px"))}
+if(ph==="pick"){if(!isC)return box("Waiting",big(cn+" is choosing a colour…"));
+return box("You are the cue giver",p(room.free?"Tap any square on the board to choose your colour.":"Choose one of these four colours.","margin:0 0 10px"),
+room.free?null:h("div",{cls:"row",style:"margin:6px 0 16px"},(room.options||[]).map(o=>h("button",{cls:"sw"+(sel===o?" on":""),style:"background:"+colorAt(...P(o)),on:{click:()=>{sel=o;lastKey="";update()}}},lab(o)))),
+sel?h("div",{},room.free?h("div",{style:"margin-bottom:12px"},h("span",{cls:"sw on",style:"display:inline-flex;background:"+colorAt(...P(sel))},lab(sel))):null,h("button",{on:{click:()=>act("lock",{cell:sel})}},"Lock in "+lab(sel)),p("Once locked in, you can’t change it.","margin-top:10px")):null)}
+if(ph==="cue1"){if(!isC)return box("Waiting",big(cn+" is thinking of a cue…"));
+const send=()=>{const v=$("#c1").value.trim().split(/\s+/)[0];if(v)act("cue1",{word:v})};
+return box("Colour locked in: "+lab(room.target),h("span",{cls:"sw on",style:"display:inline-flex"+";background:"+colorAt(...P(room.target))},lab(room.target)),
+p("Give ONE word. Not a common colour name (orange, blue…), nothing about its position, letters or numbers, and nothing in the room. Abstract names like chartreuse or lavender are fine.","margin:14px 0 8px"),
+h("div",{cls:"row"},h("input",{id:"c1",maxLength:24,placeholder:"One word",on:{keydown:e=>{if(e.key==="Enter")send()}}}),h("button",{on:{click:send}},"Send cue")))}
+if(ph==="guess1")return box("First guess",big("“"+room.cue1+"”"),p("Cue from "+cn),isC?p("Your colour is "+lab(room.target)+" (dashed outline). Placed: "+done("c1")+" of "+gs.length+".","margin-top:12px"):placeUI("c1"));
+if(ph==="cue2"){if(!isC)return box("Second cue",p("Cue 1: “"+room.cue1+"”"),big(cn+" is thinking of a second cue…"));
+const send=()=>{const v=$("#c2").value.trim().split(/\s+/).slice(0,2).join(" ");if(v)act("cue2",{text:v})};
+return box("Your second cue",p("Cue 1 was “"+room.cue1+"”. Give a two-word cue (or another one-word cue), or pass to score now.","margin:0 0 10px"),
+h("div",{cls:"row"},h("input",{id:"c2",maxLength:40,placeholder:"Two words",on:{keydown:e=>{if(e.key==="Enter")send()}}}),h("button",{on:{click:send}},"Send cue"),h("button",{cls:"alt",on:{click:()=>act("pass")}},"Pass and score now")))}
+if(ph==="guess2")return box("Second guess",big("“"+room.cue1+"” + “"+room.cue2+"”"),isC?p("Placed: "+done("c2")+" of "+gs.length+".","margin-top:12px"):placeUI("c2"));
+if(ph==="reveal"){const r=room.results||{},last=room.cueIdx+1>=n*room.turns;
+return box("Results",big("The colour was "+lab(room.target)),p("Cues: “"+room.cue1+"”"+(room.cue2?" + “"+room.cue2+"”":"")+". White frame = scoring frame: exact 3, other squares in the frame 2, ring just outside 1. Cue giver gets 1 per piece in the frame.","margin:6px 0 4px"),
+h("table",{},Object.entries(r).map(([id,v])=>{const g=guesses[id]||{},pc=[g.c1,g.c2].filter(okc).map(lab).join(", ");return h("tr",{},h("td",{},dotEl(id),nameOf(id)+(id===cueId()?" (cue giver)":""),pc?h("div",{cls:"coords",style:"margin-left:32px"},pc):null),h("td",{},"+"+v))})),
+isC?h("button",{style:"margin-top:14px",on:{click:()=>act("next")}},last?"Finish game":"Next round"):p("Waiting for "+cn+" to continue…","margin-top:14px"))}
+if(ph==="over"){const sc=room.scores||{},m=Math.max(...Object.values(sc),0),tied=Object.keys(sc).filter(i=>sc[i]===m),o=room.order,tot=o.length*room.turns;let w=tied[0];for(let i=tot-1;i>=0;i--)if(tied.includes(o[i%o.length])){w=o[i%o.length];break}
+box("Game over",h("div",{cls:"status"},"Winner"),h("div",{cls:"big grad"},nameOf(w)),tied.length>1?p("Tied on "+m+" points. The most recent cue giver wins the tiebreak."):null,
+host?h("button",{style:"margin-top:14px",on:{click:()=>act("again")}},"Play again"):p("Waiting for the host to start another game…","margin-top:14px"))}}
+
+home();
+{const last=ls.get("hc_room");if(!inv&&last&&me.name)join(last,true)}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+</script></body></html>
